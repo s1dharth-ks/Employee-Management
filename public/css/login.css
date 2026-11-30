@@ -1,0 +1,52 @@
+body{
+    margin: 20% 40%;
+}
+
+h1{
+
+}
+
+.login-form{
+    font-family: "Sirin Stencil", sans-serif;
+    color: rgb(255, 255, 255);
+    display: block;
+    justify-items: center;
+    width: 350px;
+    height: 370px;
+    border-radius: 10px;
+    background-color: rgb(114, 183, 240);
+    position:relative;
+}
+.data{
+    display: grid;
+
+    align-self: space-between;
+    justify-content: space-between;     
+    padding: 10% 0%;  
+    padding: 10% 0%;
+}
+.submit{
+    font-weight: bold;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    height: 25px;
+    width: 75px;
+    font-family: "ExileStatic", sans-serif;
+    color: rgb(0, 0, 0);
+}
+
+input{
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 3px;
+}
+
+#error-email{
+    display: none;
+    color: rgb(253, 74, 74);
+}
+#error-pass{
+    display: none;
+    color: rgb(253, 74, 74);
+}
+ 

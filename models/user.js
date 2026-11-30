@@ -13,15 +13,12 @@ const userSchema = new mongoose.Schema({
         type:String,
         require:true
     },
-    age:{
-        type:Number,
-        require:true
-    },mobile:{
-        type:Number,
-        require:true
+    role:{
+        type:String,
+        default:"user"
     }
 },{timestamps:true})
 
-const employee = mongoose.model("employeeDatas",userSchema)
+const User = mongoose.model("UserDatas",userSchema)
 
-export default employee
+export default User
