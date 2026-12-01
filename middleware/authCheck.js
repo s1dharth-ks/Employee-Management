@@ -1,7 +1,8 @@
 import User from "../models/user.js";
+import jwt from "jsonwebtoken"
 
 
-export const authCheck = async(req,res)=>{
+export const authCheck = async(req,res,next)=>{
     if(req.method === "OPTIONS"){
         return next()
     }else{
@@ -11,17 +12,20 @@ export const authCheck = async(req,res)=>{
                 console.log("authentication failed");
                 
             }else{
-                const decodedToken = jwt.verify(token,procces.env.secret)
-                const validUser = await User.findOne({_id:decodedToken.employeeId})
+                const decodedToken = jwt.verify(token,process.env.secret)
+                const validUser = await User.findOne({_id:decodedToken.UserId})
 
                 if(!validUser){
                     console.log("Invalid Credentials...");
                 }else{
-                    req.userDetails = {userId:empl}
+                    req.userDetails = {userId:decodedToken.UserId,userRole:decodedToken.UserRole}
+                    next()
                 }
             }
-        }catch(err){
 
+        }catch(err){
+            console.log("authentication failed...",err);
+            
         }
     }
 }

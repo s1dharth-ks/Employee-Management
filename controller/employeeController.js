@@ -2,6 +2,14 @@ import Employee from "../models/employee.js";
 
 export const addEmployee = async(req,res)=>{
     try{
+        console.log("yrtf");
+        
+        if(req.userDetails.userRole != "admin"){
+            res.status(200).json({
+                status: false,
+                message: "access denied...."
+            })
+        }
         const {name, email, image, designation, salary} = req.body;
         if(!name)   console.log("Name is required");
         if(!email)   console.log("email is required");
@@ -57,6 +65,7 @@ export const getEmployee = async(req,res)=>{
         }
 
     }catch(err){
-
+        console.log("getting failed",err);
+        
     }
 }

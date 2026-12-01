@@ -6,4 +6,5 @@ const router = Router()
 router.post("/reg",register)
 router.get("/get",getEmployees)
 router.post("/login",login)
+
 export default router
